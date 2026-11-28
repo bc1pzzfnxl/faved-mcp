@@ -47,7 +47,7 @@ Input: `id` (required), and any of `title`, `description`, `comments`, `url`, `i
 Input: `ids` (array, required), `dry_run` (bool, default true). Dry run returns what would be deleted; a real run returns deleted ids and counts. Refuses an empty selection.
 
 ### `tag_bookmarks`
-Input: `ids` (array, required), `add` (array of tags), `remove` (array of tags), `replace` (array of tags). At most one of `add`/`remove`/`replace` is accepted per call. `create_missing` (bool, default false) applies to `add`/`replace`.
+Input: `ids` (array, required), `add` (array of tags), `remove` (array of tags), `replace` (array of tags). At most one of `add`/`remove`/`replace` is accepted per call. `replace` removes all current tags and sets exactly the given tags; `add` preserves the current set; `remove` removes only the listed tags. `create_missing` (bool, default false) applies to `add`/`replace`.
 
 ### `create_tag`
 Input: `title` (required), `parent` (id/path, default root), `description`, `color` (default `gray`), `pinned` (bool), `create_missing_parents` (bool, default true). Returns the created tag with its path.
