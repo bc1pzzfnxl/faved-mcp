@@ -574,22 +574,19 @@ def tag_bookmarks(
 
     if replace is not None:
         target = set(client.resolve_tags(replace, create_missing=create_missing))
-        touched = 0
-        for item_id in ids:
-            current = {int(t) for t in items[item_id].get("tags") or []}
-            to_add = sorted(target - current)
-            to_remove = sorted(current - target)
-            if to_add or to_remove:
-                client.set_item_tags([item_id], to_add, to_remove)
-                touched += 1
-        return {"ok": True, "data": {"updated": touched, "mode": "replace"}}
+        client.set_item_tags(ids, sorted(target), [])
+        return {"ok": True, "data": {"updated": len(ids), "mode": "replace"}}
 
     if add is not None:
         tag_ids = client.resolve_tags(add, create_missing=create_missing)
-        client.set_item_tags(ids, tag_ids, [])
+        current = set().union(*(set(int(t) for t in items[i].get("tags") or []) for i in ids))
+        client.set_item_tags(ids, tag_ids, sorted(current))
         return {"ok": True, "data": {"updated": len(ids), "mode": "add", "tag_ids": tag_ids}}
+
     tag_ids = client.resolve_tags(remove or [], create_missing=False)
-    client.set_item_tags(ids, [], tag_ids)
+    current = set().union(*(set(int(t) for t in items[i].get("tags") or []) for i in ids))
+    keep = sorted(current - set(tag_ids))
+    client.set_item_tags(ids, [], keep)
     return {"ok": True, "data": {"updated": len(ids), "mode": "remove", "tag_ids": tag_ids}}
 
 

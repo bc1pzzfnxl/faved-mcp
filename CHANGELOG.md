@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1 — 2026-11-28
+
+- Fix `tag_bookmarks` semantics against Faved's `/api/items/tags` endpoint:
+  `tag-ids-some` is the keep-list, not the remove-list. `replace`, `add` and `remove`
+  now behave as documented and no longer leave old tags behind.
+- Add regression tests for replace, add and remove modes.
+- Audit/restructuring of the reference collection applied with the corrected tool.
+
 ## v0.1.0 — 2026-11-28
 
 First public release.

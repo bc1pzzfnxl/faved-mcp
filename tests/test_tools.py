@@ -114,7 +114,7 @@ def test_export_json_round_trip_shape(api):
 
 
 @respx.mock
-def test_tag_bookmarks_replace_computes_add_and_remove(api):
+def test_tag_bookmarks_replace_sets_only_target(api):
     mock_session()
     update = respx.patch(f"{BASE}/api/items/tags").mock(return_value=httpx.Response(200, json={"success": True, "data": {}}))
     result = server.tag_bookmarks(ids=[1], replace=["Python"])
@@ -122,4 +122,26 @@ def test_tag_bookmarks_replace_computes_add_and_remove(api):
     payload = json.loads(update.calls[0].request.content)
     assert payload["item-ids"] == [1]
     assert payload["tag-ids-all"] == [3]
+    assert payload["tag-ids-some"] == []
+
+
+@respx.mock
+def test_tag_bookmarks_add_keeps_existing_tags(api):
+    mock_session()
+    update = respx.patch(f"{BASE}/api/items/tags").mock(return_value=httpx.Response(200, json={"success": True, "data": {}}))
+    result = server.tag_bookmarks(ids=[3], add=["Python"])
+    assert result["ok"] is True
+    payload = json.loads(update.calls[0].request.content)
+    assert payload["tag-ids-all"] == [3]
+    assert payload["tag-ids-some"] == [2]
+
+
+@respx.mock
+def test_tag_bookmarks_remove_keeps_other_tags(api):
+    mock_session()
+    update = respx.patch(f"{BASE}/api/items/tags").mock(return_value=httpx.Response(200, json={"success": True, "data": {}}))
+    result = server.tag_bookmarks(ids=[1], remove=["Python"])
+    assert result["ok"] is True
+    payload = json.loads(update.calls[0].request.content)
+    assert payload["tag-ids-all"] == []
     assert payload["tag-ids-some"] == [1]

@@ -260,11 +260,12 @@ class FavedClient:
     def delete_items(self, item_ids: list[int]) -> Any:
         return self.request("POST", "/api/items/delete", json={"item-ids": item_ids})
 
-    def set_item_tags(self, item_ids: list[int], add: list[int], remove: list[int]) -> Any:
+    def set_item_tags(self, item_ids: list[int], add: list[int], keep: list[int]) -> Any:
+        """Apply Faved's semantics: delete all tags except *keep*, then attach *add*."""
         return self.request(
             "PATCH",
             "/api/items/tags",
-            json={"item-ids": item_ids, "tag-ids-all": add, "tag-ids-some": remove},
+            json={"item-ids": item_ids, "tag-ids-all": add, "tag-ids-some": keep},
         )
 
     def fetch_metadata(self, url: str) -> dict[str, Any]:
