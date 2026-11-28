@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.2 — 2026-11-28
+
+- Read `__version__` from package metadata so `faved-mcp --version` matches the
+  published wheel (0.1.1 shipped with a stale 0.1.0 constant).
+
 ## v0.1.1 — 2026-11-28
 
 - Fix `tag_bookmarks` semantics against Faved's `/api/items/tags` endpoint:
