@@ -10,4 +10,4 @@ First public release.
 - Read-only by default; write tools require `FAVED_MCP_ENABLE_WRITE=true` and an owner account.
 - Transports: stdio for local clients, streamable HTTP with bearer token for containers.
 - Docker layer on top of `denho/faved` with Apache and the MCP server under supervisor.
-- Tests: 16 unit tests, stdio smoke test, HTTP auth checks.
+- Tests: 18 unit tests, stdio smoke test, HTTP auth checks.

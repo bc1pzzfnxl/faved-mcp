@@ -62,6 +62,7 @@ faved-mcp --transport http --host 0.0.0.0 --port 8090
 | `FAVED_MCP_ENABLE_WRITE` | `false` | Enable mutating tools |
 | `FAVED_MCP_ALLOW_LOCAL_PATHS` | `false` | Allow `import_bookmarks` to read a server-side file path |
 | `FAVED_MCP_TIMEOUT` | `15` | Upstream timeout, seconds |
+| `FAVED_MCP_CONFIG` | `~/.config/faved-mcp/config.json` | Setup file written by `faved-mcp setup` |
 
 `faved-mcp setup` stores your existing Faved login in the config file; environment variables take precedence. A `reader` account gives read-only access at the API level; an `owner` account is required for write tools. A separate service account is optional, not mandatory. Never expose the HTTP transport publicly without `FAVED_MCP_TOKEN`.
 
