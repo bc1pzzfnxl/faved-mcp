@@ -11,16 +11,16 @@ It exposes Faved's bookmarks, hierarchical tags (folders), metadata, imports and
 
 ## Status
 
-Design phase. The tool surface and decisions are in [SPEC.md](SPEC.md). Implementation follows.
+v0.1.0: 18 tools, API-only, read-only by default. Tests cover the client and every tool group; the stdio and HTTP transports are verified end to end.
 
-## Quickstart (target)
+## Install
 
 ```bash
 pip install faved-mcp
 export FAVED_URL=https://faved.example.com
 export FAVED_USERNAME=mcp
 export FAVED_PASSWORD=...
-faved-mcp --transport stdio
+faved-mcp
 ```
 
 HTTP mode, for containers and remote clients:
@@ -46,6 +46,31 @@ faved-mcp --transport http --host 0.0.0.0 --port 8090
 | `FAVED_MCP_TIMEOUT` | `15` | Upstream timeout, seconds |
 
 Use a dedicated Faved account. A `reader` account gives read-only access at the API level; an `owner` account is required for write tools. Never expose the HTTP transport publicly without `FAVED_MCP_TOKEN`.
+
+## Docker
+
+Build the layer that adds the MCP server beside Apache in the official Faved image:
+
+```bash
+docker build -t faved-mcp:0.1.0 .
+docker run --rm -p 8080:80 -p 8090:8090 \
+  -e FAVED_USERNAME=mcp -e FAVED_PASSWORD=... \
+  -e FAVED_MCP_TOKEN=$(openssl rand -hex 32) \
+  -e FAVED_MCP_ENABLE_WRITE=false \
+  -v faved-data:/var/www/html/storage \
+  faved-mcp:0.1.0
+```
+
+The container runs `supervisord` with Apache and `faved-mcp` (HTTP, port 8090, `/mcp`). `FAVED_URL` defaults to `http://127.0.0.1`, so the MCP server talks to the Faved instance in the same container. Publish 8090 only on an internal network; exposing it is the operator's decision.
+
+## Development
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+PYTHONPATH=src .venv/bin/pytest -q
+.venv/bin/python scripts/smoke_stdio.py   # stub Faved + MCP stdio handshake
+```
 
 ## Tools
 

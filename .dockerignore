@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+scripts
+docs
+SPEC.md
+Dockerfile
+docker
+*.md
+!README.md
+!LICENSE
