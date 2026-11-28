@@ -82,6 +82,22 @@ PYTHONPATH=src .venv/bin/pytest -q
 .venv/bin/python scripts/smoke_stdio.py   # stub Faved + MCP stdio handshake
 ```
 
+## Client configuration
+
+```json
+{
+  "mcpServers": {
+    "faved": {
+      "type": "http",
+      "url": "https://faved-mcp.example.com/mcp",
+      "headers": { "Authorization": "Bearer <FAVED_MCP_TOKEN>" }
+    }
+  }
+}
+```
+
+Authentication, the dedicated Faved account and WAN exposure are explained in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Tools
 
 See [docs/TOOLS.md](docs/TOOLS.md) for the full contract. Summary:

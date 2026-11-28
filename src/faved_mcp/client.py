@@ -169,6 +169,8 @@ class FavedClient:
 
     def current_user(self) -> dict[str, Any]:
         data = self.request("GET", "/api/settings/user")
+        if isinstance(data, dict) and isinstance(data.get("user"), dict):
+            return data["user"]
         return data if isinstance(data, dict) else {}
 
     def items(self) -> list[dict[str, Any]]:

@@ -55,6 +55,8 @@ def _require_write() -> None:
 def _require_owner() -> None:
     _require_write()
     user = client.current_user()
+    if not user:
+        raise FavedError("auth", "No authenticated Faved user")
     if (user or {}).get("role", "owner") != "owner":
         raise FavedError("read_only", "The configured Faved account has read-only access.")
 
