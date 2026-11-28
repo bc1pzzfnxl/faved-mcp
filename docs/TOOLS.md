@@ -61,7 +61,7 @@ Input: `tag` (id/path, required), `mode` (`detach` | `delete_items`, default `de
 ## Import / export
 
 ### `import_bookmarks`
-Input: `format` (`html` | `pocket_zip` | `json`), `content_base64` or `path` (a path readable by the server), `source_name` (`browser` | `Raindrop.io`, HTML only). Returns imported/skipped counts and the created flag.
+Input: `format` (`html` | `pocket_zip` | `json`), `content_base64` or `path` (a server-side path, only when `FAVED_MCP_ALLOW_LOCAL_PATHS=true`), `source_name` (`browser` | `Raindrop.io`, HTML only). Returns imported/skipped counts and the created flag.
 
 ### `export_bookmarks`
 Input: `format` (`json` | `csv` | `markdown`), `scope` (`all` or tag id/path), `include_metadata` (bool). JSON is the canonical round-trippable document (`version`, `exported_at`, `tags`, `bookmarks`); CSV has one row per bookmark with a `tags` column; Markdown groups by top-level folder.

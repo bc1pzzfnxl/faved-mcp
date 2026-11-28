@@ -23,6 +23,7 @@ class Config:
     port: int = 8090
     token: str = ""
     enable_write: bool = False
+    allow_local_paths: bool = False
     timeout: float = 15.0
 
     @classmethod
@@ -36,5 +37,6 @@ class Config:
             port=int(os.getenv("FAVED_MCP_PORT", "8090")),
             token=os.getenv("FAVED_MCP_TOKEN", ""),
             enable_write=_bool("FAVED_MCP_ENABLE_WRITE", False),
+            allow_local_paths=_bool("FAVED_MCP_ALLOW_LOCAL_PATHS", False),
             timeout=float(os.getenv("FAVED_MCP_TIMEOUT", "15")),
         )

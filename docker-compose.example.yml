@@ -1,0 +1,29 @@
+services:
+  faved:
+    image: faved-mcp:0.1.0
+    # Build from this repository instead of using a prebuilt image:
+    # build:
+    #   context: .
+    #   args:
+    #     BASE_IMAGE: denho/faved:2.10.1
+    container_name: faved-web-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      FAVED_URL: http://127.0.0.1
+      FAVED_USERNAME: ${FAVED_USERNAME:?set a dedicated Faved account}
+      FAVED_PASSWORD: ${FAVED_PASSWORD:?set its password}
+      FAVED_MCP_TOKEN: ${FAVED_MCP_TOKEN:?set a long random token}
+      FAVED_MCP_ENABLE_WRITE: ${FAVED_MCP_ENABLE_WRITE:-false}
+    volumes:
+      - ./data:/var/www/html/storage/
+    networks:
+      - proxy_net
+    # The MCP port stays inside the compose network. Publish it only if an MCP
+    # client outside this network must reach it, and keep the bearer token on.
+    # ports:
+    #   - "127.0.0.1:8090:8090"
+
+networks:
+  proxy_net:
+    external: true

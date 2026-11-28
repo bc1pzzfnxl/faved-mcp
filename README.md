@@ -43,6 +43,7 @@ faved-mcp --transport http --host 0.0.0.0 --port 8090
 | `FAVED_MCP_PORT` | `8090` | HTTP port |
 | `FAVED_MCP_TOKEN` | — | Bearer token required in HTTP mode |
 | `FAVED_MCP_ENABLE_WRITE` | `false` | Enable mutating tools |
+| `FAVED_MCP_ALLOW_LOCAL_PATHS` | `false` | Allow `import_bookmarks` to read a server-side file path |
 | `FAVED_MCP_TIMEOUT` | `15` | Upstream timeout, seconds |
 
 Use a dedicated Faved account. A `reader` account gives read-only access at the API level; an `owner` account is required for write tools. Never expose the HTTP transport publicly without `FAVED_MCP_TOKEN`.
@@ -52,7 +53,14 @@ Use a dedicated Faved account. A `reader` account gives read-only access at the 
 Build the layer that adds the MCP server beside Apache in the official Faved image:
 
 ```bash
-docker build -t faved-mcp:0.1.0 .
+docker build --load -t faved-mcp:0.1.0 .
+# or keep your pinned/patched base:
+docker build --load --build-arg BASE_IMAGE=faved-app:2.10.1-ro1 -t faved-mcp:0.1.0 .
+```
+
+On a BuildKit docker-container builder, `--load` is required or the image stays in the build cache.
+
+```bash
 docker run --rm -p 8080:80 -p 8090:8090 \
   -e FAVED_USERNAME=mcp -e FAVED_PASSWORD=... \
   -e FAVED_MCP_TOKEN=$(openssl rand -hex 32) \
@@ -60,6 +68,8 @@ docker run --rm -p 8080:80 -p 8090:8090 \
   -v faved-data:/var/www/html/storage \
   faved-mcp:0.1.0
 ```
+
+A compose example is in [docker-compose.example.yml](docker-compose.example.yml).
 
 The container runs `supervisord` with Apache and `faved-mcp` (HTTP, port 8090, `/mcp`). `FAVED_URL` defaults to `http://127.0.0.1`, so the MCP server talks to the Faved instance in the same container. Publish 8090 only on an internal network; exposing it is the operator's decision.
 

@@ -1,11 +1,12 @@
 # Faved + faved-mcp in one container.
 # The upstream app is untouched: Apache keeps serving PHP, the MCP server runs beside it.
-FROM denho/faved:2.10.1
+ARG BASE_IMAGE=denho/faved:2.10.1
+FROM ${BASE_IMAGE}
 
 USER root
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 python3-venv supervisor \
+    && apt-get install -y --no-install-recommends python3 python3-venv python3-pip supervisor \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/faved-mcp

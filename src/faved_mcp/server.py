@@ -691,7 +691,16 @@ def import_bookmarks(
     _require_owner()
     if not content_base64 and not path:
         raise FavedError("validation", "Provide content_base64 or path")
-    raw = base64.b64decode(content_base64) if content_base64 else open(path, "rb").read()
+    if path and not config.allow_local_paths:
+        raise FavedError(
+            "validation",
+            "Local paths are disabled. Use content_base64, or set FAVED_MCP_ALLOW_LOCAL_PATHS=true.",
+        )
+    if content_base64:
+        raw = base64.b64decode(content_base64)
+    else:
+        with open(path, "rb") as handle:
+            raw = handle.read()
     if format == "html":
         result = client.import_html(raw, source=source_name)
     elif format == "pocket_zip":

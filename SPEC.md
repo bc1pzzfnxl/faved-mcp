@@ -59,7 +59,7 @@ Safety model: read-only by default, write tools enabled explicitly, a dedicated 
 
 **Metadata.** `add_bookmark` and `update_bookmark` call Faved's `/api/items/fetch-metadata` behaviour only when title/description are missing or `refetch=true`; `fetch_url_metadata` exposes the preview-only endpoint.
 
-**Imports and exports.** Imports reuse Faved's HTML (browser/Raindrop) and Pocket ZIP endpoints with multipart upload. Export is implemented client-side from the JSON API, producing a canonical JSON document (round-trippable), CSV, or Markdown grouped by tag path.
+**Imports and exports.** Imports reuse Faved's HTML (browser/Raindrop) and Pocket ZIP endpoints with multipart upload; a server-side `path` is accepted only when `FAVED_MCP_ALLOW_LOCAL_PATHS=true`, otherwise clients send base64. Export is implemented client-side from the JSON API, producing a canonical JSON document (round-trippable), CSV, or Markdown grouped by tag path.
 
 **Structured output.** Tools return JSON objects, not prose: `{ "ok": true, "data": … }` or `{ "ok": false, "code": "not_found" | "validation" | "read_only" | "write_disabled" | "upstream" | "auth", "message": …, "details": … }`. List tools return `{ items, total, limit, offset, has_more }`.
 
