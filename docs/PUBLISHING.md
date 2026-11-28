@@ -10,7 +10,8 @@
    - Workflow: `release.yml`
    - Environment: `pypi`
 3. In the GitHub repository, create an Actions variable `PYPI_ENABLED=true`.
-   Until it is set, the release workflow builds and attaches artifacts but skips PyPI.
+   It is already set for this repository, so `pip install faved-mcp` publishes on
+   every new tag.
 
 No PyPI token is stored in the repository or in Actions secrets.
 

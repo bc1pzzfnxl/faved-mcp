@@ -24,7 +24,7 @@ faved-mcp setup
 login, and writes `~/.config/faved-mcp/config.json` (mode 600). Then point your MCP
 client at `faved-mcp`; no other configuration is needed.
 
-Until the PyPI project is enabled, install the signed release artifact instead:
+The package is also attached to the [v0.1.0 release](https://github.com/bc1pzzfnxl/faved-mcp/releases/tag/v0.1.0) if you prefer a pinned wheel:
 
 ```bash
 pip install https://github.com/bc1pzzfnxl/faved-mcp/releases/download/v0.1.0/faved_mcp-0.1.0-py3-none-any.whl
