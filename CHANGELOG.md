@@ -1,0 +1,13 @@
+# Changelog
+
+## v0.1.0 — 2026-11-28
+
+First public release.
+
+- MCP server for Faved, API-only (no database access, no fork).
+- 18 tools: bookmarks, hierarchical tags/folders, metadata, stats, duplicates, import/export.
+- `faved-mcp setup`: use your existing Faved login, stored in `~/.config/faved-mcp/config.json` (600).
+- Read-only by default; write tools require `FAVED_MCP_ENABLE_WRITE=true` and an owner account.
+- Transports: stdio for local clients, streamable HTTP with bearer token for containers.
+- Docker layer on top of `denho/faved` with Apache and the MCP server under supervisor.
+- Tests: 16 unit tests, stdio smoke test, HTTP auth checks.

@@ -1,16 +1,18 @@
-"""Console entry point: stdio for local clients, streamable HTTP for containers."""
+"""Console entry point: setup wizard, stdio for local clients, streamable HTTP for containers."""
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import hmac
 import sys
+from dataclasses import replace
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
-from .config import Config
-from .server import mcp
+from . import __version__
+from .config import Config, config_path
 
 
 class BearerAuth(BaseHTTPMiddleware):
@@ -28,10 +30,47 @@ class BearerAuth(BaseHTTPMiddleware):
         return await call_next(request)
 
 
-def main() -> None:
-    config = Config.from_env()
-    transport = config.transport
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="faved-mcp",
+        description="MCP server for Faved. Run without arguments to start the stdio server.",
+    )
+    parser.add_argument("command", nargs="?", default="serve", choices=["serve", "setup"], help="serve (default) or setup")
+    parser.add_argument("--transport", choices=["stdio", "http", "streamable-http"], help="override FAVED_MCP_TRANSPORT")
+    parser.add_argument("--host", help="override FAVED_MCP_HOST")
+    parser.add_argument("--port", type=int, help="override FAVED_MCP_PORT")
+    parser.add_argument("--version", action="version", version=f"faved-mcp {__version__}")
+    return parser
 
+
+def main() -> None:
+    args = _parser().parse_args()
+
+    if args.command == "setup":
+        from .setup_cli import run_setup
+
+        raise SystemExit(run_setup())
+
+    config = Config.from_env()
+    if args.transport:
+        config = replace(config, transport=args.transport.lower())
+    if args.host:
+        config = replace(config, host=args.host)
+    if args.port:
+        config = replace(config, port=args.port)
+
+    if not config.credentials_configured():
+        print(
+            "No Faved credentials configured.\n"
+            "Run `faved-mcp setup` once, or set FAVED_URL / FAVED_USERNAME / FAVED_PASSWORD.\n"
+            f"Config file: {config_path()}",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+
+    from .server import mcp
+
+    transport = config.transport
     if transport == "stdio":
         asyncio.run(mcp.run_stdio_async())
         return

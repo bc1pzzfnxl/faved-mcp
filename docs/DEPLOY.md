@@ -17,15 +17,21 @@ This token identifies the deployment, not the Faved instance.
 
 ## 2. faved-mcp → Faved
 
-The server logs into Faved with a dedicated account:
+The server logs into Faved with an existing account. The simplest path is:
+
+```bash
+faved-mcp setup
+```
+
+It asks for the Faved URL, the username and password you already use, verifies the login, and writes `~/.config/faved-mcp/config.json` (mode 600). Environment variables override that file:
 
 ```
 FAVED_URL=http://127.0.0.1        # same container, Apache on port 80
-FAVED_USERNAME=mcp
-FAVED_PASSWORD=<generated>
+FAVED_USERNAME=alice
+FAVED_PASSWORD=<existing password>
 ```
 
-Faved's API is session-based: `POST /api/auth/login` returns a `faved-session` cookie and a `CSRF-TOKEN` cookie; every write then sends `X-CSRF-TOKEN`. The password never leaves the container and is never sent to MCP clients.
+Faved's API is session-based: `POST /api/auth/login` returns a `faved-session` cookie and a `CSRF-TOKEN` cookie; every write then sends `X-CSRF-TOKEN`. The password never leaves the machine or container and is never sent to MCP clients. A dedicated account is optional; use a `reader` account when you want read-only access.
 
 ## 3. Faved roles
 

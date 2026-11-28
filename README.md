@@ -17,8 +17,18 @@ v0.1.0: 18 tools, API-only, read-only by default. Tests cover the client and eve
 
 ```bash
 pip install faved-mcp
+faved-mcp setup
+```
+
+`setup` asks for your Faved URL, the username and password you already use, checks the
+login, and writes `~/.config/faved-mcp/config.json` (mode 600). Then point your MCP
+client at `faved-mcp`; no other configuration is needed.
+
+Environment variables override the file, for Docker and CI:
+
+```bash
 export FAVED_URL=https://faved.example.com
-export FAVED_USERNAME=mcp
+export FAVED_USERNAME=alice
 export FAVED_PASSWORD=...
 faved-mcp
 ```
@@ -46,7 +56,7 @@ faved-mcp --transport http --host 0.0.0.0 --port 8090
 | `FAVED_MCP_ALLOW_LOCAL_PATHS` | `false` | Allow `import_bookmarks` to read a server-side file path |
 | `FAVED_MCP_TIMEOUT` | `15` | Upstream timeout, seconds |
 
-Use a dedicated Faved account. A `reader` account gives read-only access at the API level; an `owner` account is required for write tools. Never expose the HTTP transport publicly without `FAVED_MCP_TOKEN`.
+`faved-mcp setup` stores your existing Faved login in the config file; environment variables take precedence. A `reader` account gives read-only access at the API level; an `owner` account is required for write tools. A separate service account is optional, not mandatory. Never expose the HTTP transport publicly without `FAVED_MCP_TOKEN`.
 
 ## Docker
 

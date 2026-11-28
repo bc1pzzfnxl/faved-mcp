@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose a tool or a behaviour for faved-mcp
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today with the MCP server?
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Faved API support
+      description: Which Faved endpoint or existing tool would this use? If it needs a new endpoint, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can be done through Faved's public API (no database access, no fork)
+          required: true
+        - label: Destructive behaviour would default to dry_run
+          required: false

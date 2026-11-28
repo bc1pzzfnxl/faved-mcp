@@ -21,6 +21,11 @@ dependencies = [
     "httpx>=0.27",
 ]
 
+[project.urls]
+Homepage = "https://github.com/bc1pzzfnxl/faved-mcp"
+Repository = "https://github.com/bc1pzzfnxl/faved-mcp"
+Issues = "https://github.com/bc1pzzfnxl/faved-mcp/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21"]
 

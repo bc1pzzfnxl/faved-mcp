@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in faved-mcp does not behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste Faved passwords or MCP tokens. Redact them.
+  - type: input
+    id: version
+    attributes:
+      label: faved-mcp version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: faved
+    attributes:
+      label: Faved version
+      placeholder: "2.10.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options: [stdio, HTTP]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and logs
+      description: Remove secrets before pasting.
+    validations:
+      required: true
