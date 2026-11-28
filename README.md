@@ -11,7 +11,7 @@ It exposes Faved's bookmarks, hierarchical tags (folders), metadata, imports and
 
 ## Status
 
-v0.1.0: 18 tools, API-only, read-only by default. Tests cover the client and every tool group; the stdio and HTTP transports are verified end to end.
+v0.1.1: 18 tools, API-only, read-only by default. Tests cover the client and every tool group; the stdio and HTTP transports are verified end to end.
 
 ## Install
 
@@ -24,10 +24,10 @@ faved-mcp setup
 login, and writes `~/.config/faved-mcp/config.json` (mode 600). Then point your MCP
 client at `faved-mcp`; no other configuration is needed.
 
-The package is also attached to the [v0.1.0 release](https://github.com/bc1pzzfnxl/faved-mcp/releases/tag/v0.1.0) if you prefer a pinned wheel:
+The package is also attached to the [v0.1.1 release](https://github.com/bc1pzzfnxl/faved-mcp/releases/tag/v0.1.1) if you prefer a pinned wheel:
 
 ```bash
-pip install https://github.com/bc1pzzfnxl/faved-mcp/releases/download/v0.1.0/faved_mcp-0.1.0-py3-none-any.whl
+pip install https://github.com/bc1pzzfnxl/faved-mcp/releases/download/v0.1.1/faved_mcp-0.1.1-py3-none-any.whl
 faved-mcp setup
 ```
 
@@ -71,9 +71,9 @@ faved-mcp --transport http --host 0.0.0.0 --port 8090
 Build the layer that adds the MCP server beside Apache in the official Faved image:
 
 ```bash
-docker build --load -t faved-mcp:0.1.0 .
+docker build --load -t faved-mcp:0.1.1 .
 # or keep your pinned/patched base:
-docker build --load --build-arg BASE_IMAGE=faved-app:2.10.1-ro1 -t faved-mcp:0.1.0 .
+docker build --load --build-arg BASE_IMAGE=faved-app:2.10.1-ro1 -t faved-mcp:0.1.1 .
 ```
 
 On a BuildKit docker-container builder, `--load` is required or the image stays in the build cache.
@@ -84,7 +84,7 @@ docker run --rm -p 8080:80 -p 8090:8090 \
   -e FAVED_MCP_TOKEN=$(openssl rand -hex 32) \
   -e FAVED_MCP_ENABLE_WRITE=false \
   -v faved-data:/var/www/html/storage \
-  faved-mcp:0.1.0
+  faved-mcp:0.1.1
 ```
 
 A compose example is in [docker-compose.example.yml](docker-compose.example.yml).
